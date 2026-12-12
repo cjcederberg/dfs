@@ -1,0 +1,77 @@
+/* Dfs kiosk view: large typography for a dedicated screen. */
+:root {
+  --ink: #f2f6fb;
+  --muted: #9fb0c3;
+  --bg: #101c2b;
+  --card: #1a2a3d;
+  --accent: #4f8ef7;
+  --warn-bg: #b98a00;
+  --warn-ink: #1c1400;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+}
+#clock {
+  position: fixed;
+  top: 1.2rem;
+  right: 2rem;
+  font-size: 2rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6rem;
+}
+.loading { font-size: 2rem; color: var(--muted); text-align: center; }
+.kiosk-head { display: flex; align-items: center; gap: 1.5rem; }
+.big-emoji { font-size: 6rem; line-height: 1; }
+.kiosk-title h1 { margin: 0; font-size: 4rem; }
+.rationale { margin: .3rem 0 0; font-size: 1.6rem; color: var(--muted); }
+.garment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+.garment {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  text-align: center;
+}
+.g-emoji { font-size: 3rem; }
+.g-name { font-size: 1.4rem; font-weight: 600; margin-top: .3rem; }
+.g-zone { font-size: 1rem; color: var(--muted); }
+.rain-banner {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 14px;
+  padding: .8rem 1.2rem;
+  font-size: 1.6rem;
+  text-align: center;
+}
+.obs-line { font-size: 1.3rem; color: var(--muted); text-align: center; }
+.error {
+  background: #5c1a12;
+  color: #ffd9d2;
+  border-radius: 14px;
+  padding: 1rem 1.4rem;
+  font-size: 1.6rem;
+  text-align: center;
+}
+footer { text-align: center; color: var(--muted); font-size: .95rem; }
+footer a { color: var(--accent); }

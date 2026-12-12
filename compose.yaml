@@ -1,0 +1,20 @@
+# Generic Dfs app compose — runs the app locally or on any Docker host.
+# Deployment-specific setup (host binds, tunnel networks, secrets paths)
+# lives in the private deploy repository.
+name: dfs
+services:
+  dfs-app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8901:8901"
+    environment:
+      # Optional: enables the Jev decision model via OpenRouter.
+      # Without it the app uses deterministic threshold rules.
+      - OPENROUTER_API_KEY
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8901/api/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

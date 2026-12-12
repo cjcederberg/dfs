@@ -1,0 +1,139 @@
+:root {
+  --ink: #1c2733;
+  --muted: #5d6b7a;
+  --card: #ffffff;
+  --bg: #eef3f8;
+  --accent: #2a6fdb;
+  --warn-bg: #fff4d6;
+  --warn-ink: #7a5b00;
+  --obs-bg: #e8f4ec;
+  --obs-ink: #1e5c38;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+header { text-align: center; padding: 1.2rem 1rem 0; }
+header h1 { margin: 0; font-size: 2rem; }
+.tagline { margin: .2rem 0 .9rem; color: var(--muted); }
+#search { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+#place {
+  padding: .55rem .8rem;
+  border: 1px solid #c6d2de;
+  border-radius: 10px;
+  font-size: 1rem;
+  min-width: 220px;
+}
+#refresh {
+  padding: .55rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+#refresh:disabled { opacity: .6; cursor: default; }
+.places { margin-top: .6rem; display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; }
+.places button {
+  border: 1px solid #c6d2de;
+  background: #fff;
+  border-radius: 999px;
+  padding: .3rem .8rem;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.places button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+.report {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  box-shadow: 0 1px 4px rgba(28, 39, 51, .12);
+}
+.report h2 { margin: 0 0 .2rem; font-size: 1.6rem; }
+.report .meta { color: var(--muted); font-size: .95rem; margin: 0 0 .3rem; }
+.report .note { color: var(--muted); font-size: .8rem; margin: 0 0 .8rem; }
+.garments { list-style: none; margin: 0; padding: 0; }
+.garments li {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .45rem 0;
+  border-bottom: 1px solid #edf1f5;
+  font-size: 1.05rem;
+}
+.garments li:last-child { border-bottom: none; }
+.zone { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.rain-callout {
+  margin-top: .8rem;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 10px;
+  padding: .55rem .8rem;
+  font-weight: 600;
+}
+.obs {
+  margin-top: .8rem;
+  background: var(--obs-bg);
+  color: var(--obs-ink);
+  border-radius: 10px;
+  padding: .55rem .8rem;
+  font-size: .92rem;
+}
+.obs .obs-title { font-weight: 700; }
+.error {
+  background: #fdecea;
+  color: #8a1f12;
+  border-radius: 10px;
+  padding: .7rem 1rem;
+}
+footer { text-align: center; padding: .5rem 1rem 1.5rem; }
+.stamp, .sources { color: var(--muted); font-size: .85rem; margin: .2rem 0; }
+
+/* Raw weather data panel — sits above the decision card. */
+.raw {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 1rem 1.3rem;
+}
+.raw h2 { margin: 0 0 .4rem; font-size: 1.2rem; }
+.raw-summary { margin: 0 0 .6rem; color: var(--ink); font-size: .95rem; }
+.raw-scroll { max-height: 260px; overflow-y: auto; border: 1px solid #e0e8f0; border-radius: 8px; }
+.raw-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.raw-table th, .raw-table td {
+  padding: .25rem .6rem;
+  text-align: left;
+  border-bottom: 1px solid #edf2f7;
+  white-space: nowrap;
+}
+.raw-table th {
+  position: sticky;
+  top: 0;
+  background: #f6f9fc;
+  color: var(--muted);
+  font-weight: 600;
+}
+.raw-obs { margin: .6rem 0 0; font-size: .88rem; color: var(--obs-ink); }
+.raw-src { margin: .5rem 0 0; font-size: .78rem; color: var(--muted); }
+
+/* Decision-source badge on the report card header. */
+.report-head { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.report-head h2 { margin: 0; }
+.badge {
+  font-size: .75rem;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge.jev { background: #e3ecfd; color: #1d4ed8; }
+.badge.rules { background: #f1f3f5; color: var(--muted); }
