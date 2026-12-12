@@ -472,6 +472,14 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def end_headers(self):
+        # Static file responses get no-cache so CDNs and browsers always
+        # revalidate; JSON responses set their own Cache-Control already.
+        if getattr(self, "_serve_static", False):
+            self._serve_static = False
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     def send_json(self, payload, status=200):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
@@ -492,6 +500,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             return
         self.path = strip_prefix(self.path)
+        self._serve_static = False
         parts = urllib.parse.urlparse(self.path)
         if parts.path == "/api/healthz":
             self.send_json({"status": "dfs-ok"})
@@ -527,6 +536,7 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception as exc:
                 self.send_json({"error": f"forecast failed: {exc}"}, 502)
             return
+        self._serve_static = True
         super().do_GET()
 
     def log_message(self, fmt, *args):
