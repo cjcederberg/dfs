@@ -19,7 +19,9 @@ from __future__ import annotations
 import json
 import math
 import os
+import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
@@ -381,12 +383,22 @@ def jev_decide(summary: dict, smhi):
     key = openrouter_key()
     if not key:
         return None
-    for _ in range(2):  # validate + one retry
+    for attempt in range(2):  # validate + one retry
         try:
             return _jev_attempt(key, summary, smhi)
-        except Exception:
-            continue  # fall through to threshold rules
-    return None
+        except urllib.error.HTTPError as exc:
+            # API error bodies never contain the key; safe to log.
+            detail = ""
+            try:
+                detail = exc.read().decode("utf-8", "replace")[:300]
+            except Exception:
+                pass
+            print(f"jev attempt {attempt}: HTTP {exc.code}: {detail}",
+                  file=sys.stderr, flush=True)
+        except Exception as exc:
+            print(f"jev attempt {attempt}: {type(exc).__name__}: {exc}",
+                  file=sys.stderr, flush=True)
+    return None  # fall through to threshold rules
 
 
 def build_report(place: dict) -> dict:

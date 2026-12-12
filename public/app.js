@@ -8,6 +8,7 @@ const placeInput = document.getElementById("place");
 const refreshBtn = document.getElementById("refresh");
 const placesEl = document.getElementById("places");
 const reportsEl = document.getElementById("reports");
+const rawEl = document.getElementById("raw");
 const stampEl = document.getElementById("stamp");
 
 let activePlace = null;
@@ -83,13 +84,14 @@ function renderRawData(r) {
     wrap.appendChild(obs);
   }
 
-  wrap.appendChild(el("p", "raw-src", "Källa: yr.no (prognos) + SMHI (observationer)"));
+  wrap.appendChild(el("p", "raw-src", "Källor: yr.no (prognos) + SMHI (observationer)"));
   return wrap;
 }
 
 function renderReport(r) {
   reportsEl.innerHTML = "";
-  reportsEl.appendChild(renderRawData(r));
+  rawEl.innerHTML = "";
+  rawEl.appendChild(renderRawData(r));
 
   const card = el("article", "report");
 
@@ -124,6 +126,7 @@ function renderReport(r) {
 
 function renderError(message) {
   reportsEl.innerHTML = "";
+  rawEl.innerHTML = "";
   reportsEl.appendChild(el("div", "error", message));
 }
 
